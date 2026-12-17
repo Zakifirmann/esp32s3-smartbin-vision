@@ -1,0 +1,132 @@
+{
+  "model_name": "smartbin_mobilenetv2",
+  "model_version": "1.0.0",
+  "selected_variant": "augmented",
+  "classes": [
+    "cardboard",
+    "metal",
+    "paper",
+    "plastic"
+  ],
+  "input_name": "input",
+  "output_name": "logits",
+  "input_size": [
+    224,
+    224
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "dataset": {
+    "source": "garythung/trashnet",
+    "filtered_classes": [
+      "cardboard",
+      "metal",
+      "paper",
+      "plastic"
+    ],
+    "seed": 42,
+    "split_counts": {
+      "train": 1322,
+      "val": 283,
+      "test": 284
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "accuracy": 0.950704,
+      "macro_f1": 0.951605,
+      "per_class": {
+        "cardboard": {
+          "precision": 1.0,
+          "recall": 0.916667,
+          "f1_score": 0.956522,
+          "support": 60
+        },
+        "metal": {
+          "precision": 0.952381,
+          "recall": 0.967742,
+          "f1_score": 0.96,
+          "support": 62
+        },
+        "paper": {
+          "precision": 0.907216,
+          "recall": 0.988764,
+          "f1_score": 0.946237,
+          "support": 89
+        },
+        "plastic": {
+          "precision": 0.971014,
+          "recall": 0.917808,
+          "f1_score": 0.943662,
+          "support": 73
+        }
+      },
+      "best_val_macro_f1": 0.97503
+    },
+    "augmented": {
+      "accuracy": 0.947183,
+      "macro_f1": 0.947178,
+      "per_class": {
+        "cardboard": {
+          "precision": 1.0,
+          "recall": 0.916667,
+          "f1_score": 0.956522,
+          "support": 60
+        },
+        "metal": {
+          "precision": 0.911765,
+          "recall": 1.0,
+          "f1_score": 0.953846,
+          "support": 62
+        },
+        "paper": {
+          "precision": 0.908163,
+          "recall": 1.0,
+          "f1_score": 0.951872,
+          "support": 89
+        },
+        "plastic": {
+          "precision": 1.0,
+          "recall": 0.863014,
+          "f1_score": 0.926471,
+          "support": 73
+        }
+      },
+      "best_val_macro_f1": 0.956589
+    }
+  },
+  "benchmark": [
+    {
+      "runtime": "PyTorch FP32",
+      "accuracy": 0.947183,
+      "macro_f1": 0.947178,
+      "file_size_mb": 8.7377,
+      "cpu_latency_ms_mean": 20.003,
+      "cpu_latency_ms_std": 2.466
+    },
+    {
+      "runtime": "ONNX FP32",
+      "accuracy": 0.947183,
+      "macro_f1": 0.947178,
+      "file_size_mb": 8.477,
+      "cpu_latency_ms_mean": 2.456,
+      "cpu_latency_ms_std": 0.408
+    },
+    {
+      "runtime": "ONNX INT8",
+      "accuracy": 0.926056,
+      "macro_f1": 0.924303,
+      "file_size_mb": 2.4836,
+      "cpu_latency_ms_mean": 1.873,
+      "cpu_latency_ms_std": 0.199
+    }
+  ]
+}
