@@ -1,5 +1,11 @@
 # ESP32-S3 SmartBin Vision — Edge-to-Cloud Waste Classification & Live IoT Telemetry
 
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)
+![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-1.32-005CED?logo=onnx&logoColor=white)
+![ESP32-S3-CAM](https://img.shields.io/badge/ESP32--S3--CAM-OV3660-E7352C?logo=espressif&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 An end-to-end Embedded AI & IoT computer vision system connecting an **ESP32-S3-N16R8 CAM (OV3660)** edge camera node to a **FastAPI + ONNX Runtime** inference backend, **SQLite** telemetry store, and real-time web monitor dashboard for 4-class recyclable waste sorting (`cardboard`, `metal`, `paper`, `plastic`).
 
 > **Academic & Coursework Context**  
@@ -48,6 +54,11 @@ flowchart LR
 ---
 
 ## Live Hardware Showcase & Model Evaluation
+
+### Live Monitor Web Dashboard (`GET /`)
+Real-time FastAPI web monitor polling `/health`, `/stats`, `/logs`, and `/latest` every `1000 ms` with live OV3660 camera preview, 4-class confidence bars, SQL `GROUP BY` analytics, clickable capture thumbnails, Flip 180°, and annotated PNG export (`assets/live_dashboard.png`):
+
+![Live Monitor Dashboard](assets/live_dashboard.png)
 
 ### Real ESP32-S3-CAM OV3660 2×2 Showcase
 Captured directly from the physical ESP32-S3-N16R8 + OV3660 camera node and classified live by the FastAPI ONNX backend (`assets/live_demo_showcase.png`):
