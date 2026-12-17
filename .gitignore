@@ -1,0 +1,20 @@
+# Secrets & credentials
+firmware/esp32s3_cam_client/secrets.h
+.env
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local SQLite databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Real-world ESP32 captured test dataset and live captures
+esp32_test_set/
+captures/
